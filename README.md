@@ -2,43 +2,21 @@
   <img src="assets/hero.svg" alt="ThinkPath: nilainya bisa sama, cara mengerjakannya belum tentu sama" width="100%">
 </p>
 
+<h1 align="center">ThinkPath</h1>
+
+<p align="center">Sistem Verifikasi Pemahaman Berbasis Proses untuk Integritas Akademik Mahasiswa</p>
+
 <p align="center">
-  <a href="https://thinkpath.vercel.app"><b>thinkpath.vercel.app</b></a>
-  &nbsp;·&nbsp; Next.js 15 &nbsp;·&nbsp; Django 5 &nbsp;·&nbsp; PostgreSQL 17
+  <a href="https://youtu.be/ZtvpPUVVh-I">Video karya</a> &nbsp;·&nbsp;
+  <a href="#berkas-lomba">Berkas lomba</a> &nbsp;·&nbsp;
+  <a href="#coba-aplikasinya">Aplikasi</a> &nbsp;·&nbsp;
+  <a href="#menjalankan-di-lokal">Menjalankan</a> &nbsp;·&nbsp;
+  <a href="#dokumentasi">Dokumentasi</a>
 </p>
 
-# ThinkPath
+> **Finalis GEMASTIK XIX 2026**, Pengembangan Perangkat Lunak: 20 besar dari [478 tim yang mendaftar](https://gemastik.kemdiktisaintek.go.id/landing/statistik). Dibuat oleh tim DataDigger, Universitas Bina Nusantara.
 
-**Sistem Verifikasi Pemahaman Berbasis Proses untuk Integritas Akademik Mahasiswa.**
-
-ThinkPath merekam **proses** mengerjakan, mengukur **level berpikir** jawaban, lalu menyajikan keduanya sebagai **bukti** yang ditinjau dosen. Bukan vonis "AI atau bukan"; keputusan tetap di tangan dosen.
-
-**Lomba:** GEMASTIK XIX 2026, Pengembangan Perangkat Lunak
-**Tim:** DataDigger, Universitas Bina Nusantara
-
----
-
-## Daftar Isi
-
-1. [Apa Itu ThinkPath?](#apa-itu-thinkpath)
-2. [Coba Aplikasinya](#coba-aplikasinya)
-3. [Masalah dan Solusi](#masalah-dan-solusi)
-4. [Alur Kerja](#alur-kerja)
-5. [Fitur Penting](#fitur-penting)
-   - [Proses mengerjakan direkam](#1-proses-mengerjakan-direkam)
-   - [Cara ThinkPath menganalisis indikasi AI](#2-cara-thinkpath-menganalisis-indikasi-ai)
-   - [Level berpikir: Bloom L1 sampai L6](#3-level-berpikir-bloom-l1-sampai-l6)
-   - [Bukti pendukung](#4-bukti-pendukung)
-   - [Cek Paham: tes lisan singkat](#5-cek-paham-tes-lisan-singkat)
-   - [Fitur lain](#6-fitur-lain)
-   - [Seberapa akurat?](#seberapa-akurat)
-6. [Tech Stack dan Arsitektur](#tech-stack-dan-arsitektur)
-7. [Struktur Project](#struktur-project)
-8. [Menjalankan di Lokal](#menjalankan-di-lokal)
-9. [Tim](#tim)
-10. [Link Terkait](#link-terkait)
-
----
+ThinkPath merekam proses mahasiswa mengerjakan tugas, menaksir level berpikir di jawabannya, lalu menyajikan keduanya sebagai bukti untuk ditinjau dosen. Sistem tidak memutuskan "AI atau bukan". Nilai dan sanksi tetap urusan dosen.
 
 ## Apa Itu ThinkPath?
 
