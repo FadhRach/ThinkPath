@@ -18,37 +18,21 @@
 
 ThinkPath merekam proses mahasiswa mengerjakan tugas, menaksir level berpikir di jawabannya, lalu menyajikan keduanya sebagai bukti untuk ditinjau dosen. Sistem tidak memutuskan "AI atau bukan". Nilai dan sanksi tetap urusan dosen.
 
-## Apa Itu ThinkPath?
+## Coba aplikasinya
 
-Dua mahasiswa mengumpulkan esai yang sama bagusnya. Satu menulis sendiri selama dua jam. Satu menempel hasil chatbot dalam dua menit. Nilainya bisa sama. **Cara mengerjakannya jelas beda.**
+Alamatnya [thinkpath.vercel.app](https://thinkpath.vercel.app).
 
-ThinkPath membantu dosen melihat beda itu:
+> Per 9 Desember 2026 server API tidak merespons, jadi login di versi online gagal. Untuk mencoba fiturnya, [jalankan di lokal](#menjalankan-di-lokal).
 
-- **Proses:** berapa lama, bagaimana jumlah kata bertambah, berapa kali revisi.
-- **Level berpikir:** jawaban cuma menghafal, atau sudah menganalisis dan menilai?
-- **Saran tindak lanjut:** perlu ditanya langsung? Perlu dibandingkan dengan jawaban lain?
-
-Hasilnya: dosen tahu **siapa yang paling layak diajak bicara lebih dulu**, bukan siapa yang paling mungkin curang. Setiap penanda disertai bukti yang bisa dijelaskan dan dibantah; ThinkPath tidak memberi nilai dan tidak menjatuhkan sanksi.
-
----
-
-## Coba Aplikasinya
-
-<p align="center">
-  <a href="https://thinkpath.vercel.app"><img src="https://img.shields.io/badge/Buka%20aplikasi-thinkpath.vercel.app-086361?style=for-the-badge" alt="Buka thinkpath.vercel.app"></a>
-</p>
-
-Buka **https://thinkpath.vercel.app**, pilih peran **Dosen** atau **Mahasiswa**, lalu masuk dengan akun demo. Password semua akun: `thinkpath123`.
+Semua akun demo memakai password `thinkpath123`.
 
 | Peran | Email | Yang bisa dicoba |
 |---|---|---|
-| Dosen | `dosen@thinkpath.local` | Budi Juarto: Algorithm & Programming, Operating System, Introduction to AI. 3 Cek Paham |
+| Dosen | `dosen@thinkpath.local` | Budi Juarto: Algorithm & Programming, Operating System, Introduction to AI. Ada 3 Cek Paham |
 | Dosen | `dosen2@thinkpath.local` | Hendra Gunawan: Business Creation, banyak jawaban berupa PDF |
-| Mahasiswa | `mhs01@thinkpath.local` sampai `mhs20@thinkpath.local` | 20 mahasiswa dengan cara mengerjakan berbeda. `mhs01` belum mengumpulkan tugas pekan ini, jadi bisa langsung mencoba. `mhs07` punya Cek Paham yang bisa dikerjakan |
+| Mahasiswa | `mhs01@thinkpath.local` sampai `mhs20@thinkpath.local` | 20 cara mengerjakan yang berbeda. `mhs01` belum mengumpulkan tugas pekan ini. `mhs07` punya Cek Paham yang bisa dikerjakan |
 
-Semua kelas sudah berjalan sampai pekan sesi ke-10: 12 materi dan 12 tugas per kelas, sebagian sudah dinilai, sebagian menunggu diperiksa, dan tugas pekan ini masih terbuka.
-
-Akun baru: klik **Daftar**, centang persetujuan [Kebijakan Privasi](https://thinkpath.vercel.app/kebijakan-privasi), selesai. Aplikasi bisa dibuka di HP maupun laptop.
+Data demo berjalan sampai pekan ke-10: tiap kelas punya 12 materi dan 12 tugas. Sebagian sudah dinilai, sebagian menunggu diperiksa.
 
 <table>
   <tr>
@@ -56,12 +40,12 @@ Akun baru: klik **Daftar**, centang persetujuan [Kebijakan Privasi](https://thin
     <td width="50%"><img src="assets/screenshots/dosen-detail-periksa.jpg" alt="Detail periksa"><br><sub><b>Periksa satu jawaban.</b> Instruksi, jawaban, indikasi AI, level, nilai, saran.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/screenshots/dosen-telaah-teks.jpg" alt="Telaah gaya dan ritme"><br><sub><b>Telaah gaya dan ritme.</b> Penanda gaya teks dan panjang kalimat dalam satu tampilan.</sub></td>
+    <td width="50%"><img src="assets/screenshots/dosen-telaah-teks.jpg" alt="Telaah gaya dan ritme"><br><sub><b>Telaah teks.</b> Penanda gaya dan panjang kalimat dalam satu tampilan.</sub></td>
     <td width="50%"><img src="assets/screenshots/dosen-analitik.jpg" alt="Analitik kelas"><br><sub><b>Analitik kelas.</b> Peta dua sumbu: perlu bantuan atau perlu ditanya.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/screenshots/mahasiswa-editor.jpg" alt="Editor jawaban mahasiswa"><br><sub><b>Editor mahasiswa.</b> Tulisan kaya, simpan otomatis, mahasiswa tahu apa yang dicatat.</sub></td>
-    <td width="50%"><img src="assets/screenshots/dosen-cekpaham.jpg" alt="Hasil Cek Paham"><br><sub><b>Hasil Cek Paham.</b> Transkrip, saran skor, dan kutipan bukti.</sub></td>
+    <td width="50%"><img src="assets/screenshots/mahasiswa-editor.jpg" alt="Editor jawaban mahasiswa"><br><sub><b>Editor mahasiswa.</b> Simpan otomatis, dan mahasiswa tahu apa yang dicatat.</sub></td>
+    <td width="50%"><img src="assets/screenshots/dosen-cekpaham.jpg" alt="Hasil Cek Paham"><br><sub><b>Hasil Cek Paham.</b> Transkrip, saran skor, kutipan bukti.</sub></td>
   </tr>
 </table>
 
@@ -73,7 +57,20 @@ Akun baru: klik **Daftar**, centang persetujuan [Kebijakan Privasi](https://thin
   <img src="assets/screenshots/mobile-dosen-antrean.jpg" alt="Antrean periksa di HP" width="240">
 </p>
 
----
+## Berkas lomba
+
+<table>
+  <tr>
+    <td width="50%"><a href="https://youtu.be/ZtvpPUVVh-I"><img src="https://i.ytimg.com/vi/ZtvpPUVVh-I/maxresdefault.jpg" alt="Tonton video karya ThinkPath"></a><br><sub><b><a href="https://youtu.be/ZtvpPUVVh-I">Video karya</a></b></sub></td>
+    <td width="50%"><a href="https://youtu.be/RpOgHzqT6_I"><img src="https://i.ytimg.com/vi/RpOgHzqT6_I/maxresdefault.jpg" alt="Tonton video profil karya ThinkPath"></a><br><sub><b><a href="https://youtu.be/RpOgHzqT6_I">Video profil karya</a></b></sub></td>
+  </tr>
+</table>
+
+| Berkas | Tautan |
+|---|---|
+| Makalah | [PDF, 6 halaman](https://drive.google.com/file/d/1c48MFOhrf6pN22-79_1OEFj__bWkyr3L/view?usp=sharing) |
+| Laporan akhir | [PDF, 49 halaman](https://drive.google.com/file/d/1JkaNfHKNboelgA-8W6iPIiSAQPRrqhG1/view?usp=sharing) |
+| Slide presentasi | [PDF, 21 halaman](https://drive.google.com/file/d/1JUvuFITWoZVhamQTHdgi4j3ZtTAAVHim/view?usp=sharing) |
 
 ## Masalah dan Solusi
 
