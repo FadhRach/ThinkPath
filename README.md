@@ -72,35 +72,30 @@ Data demo berjalan sampai pekan ke-10: tiap kelas punya 12 materi dan 12 tugas. 
 | Laporan akhir | [PDF, 49 halaman](https://drive.google.com/file/d/1JkaNfHKNboelgA-8W6iPIiSAQPRrqhG1/view?usp=sharing) |
 | Slide presentasi | [PDF, 21 halaman](https://drive.google.com/file/d/1JUvuFITWoZVhamQTHdgi4j3ZtTAAVHim/view?usp=sharing) |
 
-## Masalah dan Solusi
+## Masalah yang dikerjakan
 
-| Masalah | Solusi ThinkPath |
+Dua mahasiswa mengumpulkan esai yang sama bagusnya. Satu menulis sendiri selama dua jam, satu lagi menempel hasil chatbot dalam dua menit. Nilainya bisa sama.
+
+| Masalah | Yang dilakukan ThinkPath |
 |---|---|
-| Detektor AI memberi satu skor tanpa alasan. Mahasiswa jujur bisa tertuduh. | Skor selalu disertai **rincian sinyal dan bukti**. Dosen bisa menelusuri tiap poin. |
-| Teks bisa diparafrase sampai lolos detektor. | **Proses mengerjakan** direkam server. Parafrase tidak mengubah fakta bahwa 400 kata muncul dalam dua menit. |
-| Nilai bagus belum tentu paham. | **Level Bloom** menaksir seberapa dalam penalaran di jawaban, dibanding target dosen. |
-| Dosen tidak tahu siapa yang harus ditanya lebih dulu. | **Antrean periksa** dan **saran satu klik**: sudah baik, perlu Cek Paham, atau perlu dibandingkan. |
-| Mahasiswa sulit membela diri. | **Cek Paham**: tes lisan singkat. Mahasiswa menjelaskan jawabannya sendiri dengan suara. |
-| Mahasiswa tidak tahu apa yang diawasi. | Form menjelaskan **hanya jumlah kata per 30 detik** yang dicatat, bukan isi ketikan. Skor AI tidak tampil di layar mahasiswa. |
+| Detektor AI memberi satu skor tanpa alasan, sehingga mahasiswa jujur bisa tertuduh | Skor selalu datang dengan rincian sinyal yang bisa ditelusuri dosen |
+| Teks bisa diparafrase sampai lolos detektor | Server merekam proses. Parafrase tidak menghapus fakta bahwa 400 kata muncul dalam dua menit |
+| Nilai bagus belum tentu paham | Level Bloom di jawaban ditaksir lalu dibandingkan dengan target dosen |
+| Dosen tidak tahu siapa yang perlu ditanya dulu | Antrean periksa dan saran satu klik: sudah baik, perlu Cek Paham, atau perlu dibandingkan |
+| Mahasiswa sulit membela diri | Cek Paham, tes lisan singkat untuk menjelaskan jawabannya sendiri |
+| Mahasiswa tidak tahu apa yang diawasi | Form menyebut bahwa yang dicatat hanya jumlah kata tiap 30 detik. Skor AI tidak tampil di layar mahasiswa |
 
----
-
-## Alur Kerja
+## Alur kerja
 
 <p align="center">
   <img src="assets/flow.svg" alt="Alur kerja ThinkPath dari membuat tugas sampai memberi nilai" width="100%">
 </p>
 
-**Singkatnya:**
-
-1. **Dosen** membuat kelas, membagikan kode gabung, lalu membuat tugas dan memilih target level Bloom.
-2. **Mahasiswa** mengerjakan di editor, atau mengunggah dokumen (PDF, Word, foto). Proses mengerjakan terekam.
-3. **Sistem** menyimpan jawaban lalu menganalisis di latar belakang: indikasi AI, level Bloom, penanda gaya, kemiripan.
-4. **Dosen** meninjau bukti. Satu klik memberi saran: sudah baik, perlu Cek Paham, atau perlu dibandingkan.
-5. **Opsional:** dosen meminta Cek Paham. Mahasiswa menjawab dengan suara. Dosen menerima transkrip dan saran skor.
-6. **Dosen** memberi nilai dan umpan balik. Mahasiswa melihat nilai, umpan balik, dan perkembangan level berpikirnya.
-
----
+1. Dosen membuat kelas, membagikan kode gabung, membuat tugas, dan memilih target level Bloom.
+2. Mahasiswa mengerjakan di editor atau mengunggah dokumen (PDF, Word, foto).
+3. Worker menganalisis di latar belakang: indikasi AI, level Bloom, penanda gaya, kemiripan.
+4. Dosen meninjau bukti dan, bila perlu, meminta Cek Paham.
+5. Dosen memberi nilai dan umpan balik. Mahasiswa melihatnya bersama perkembangan level berpikirnya.
 
 ## Fitur Penting
 
