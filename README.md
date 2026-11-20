@@ -97,11 +97,11 @@ Dua mahasiswa mengumpulkan esai yang sama bagusnya. Satu menulis sendiri selama 
 4. Dosen meninjau bukti dan, bila perlu, meminta Cek Paham.
 5. Dosen memberi nilai dan umpan balik. Mahasiswa melihatnya bersama perkembangan level berpikirnya.
 
-## Fitur Penting
+## Fitur utama
 
-### 1. Proses mengerjakan direkam
+### Proses mengerjakan
 
-Server mencatat kapan mahasiswa mulai menulis dan **jumlah kata tiap 30 detik** dari draf yang tersimpan otomatis. Itu saja.
+Server mencatat kapan mahasiswa mulai menulis dan jumlah kata tiap 30 detik dari draf yang tersimpan otomatis.
 
 | Direkam | Tidak direkam |
 |---|---|
@@ -110,125 +110,113 @@ Server mencatat kapan mahasiswa mulai menulis dan **jumlah kata tiap 30 detik** 
 | Jumlah revisi | Tindakan menempel (menempel kutipan itu wajar) |
 | Durasi | Layar, kamera, lokasi |
 
-Dari kurva kata ini dosen melihat bentuk pengerjaan: **bertahap** (menulis sendiri) atau **sekali muncul** (ditempel). Jawaban yang diimpor dari dokumen tidak punya jejak mengetik, jadi proses tidak dinilai dan diberi tanda.
+Dari kurva kata, dosen melihat apakah jawaban tumbuh bertahap atau muncul sekaligus. Jawaban yang diimpor dari dokumen tidak punya jejak mengetik, jadi prosesnya tidak dinilai dan diberi tanda.
 
-### 2. Cara ThinkPath menganalisis indikasi AI
+### Indikasi AI
 
-Dua mesin, **saling bebas**. Level Bloom tidak pernah memengaruhi skor AI, dan itu dijaga uji otomatis.
+Ada dua mesin yang saling bebas. Level Bloom tidak pernah memengaruhi skor AI, dan uji otomatis menjaganya.
 
 <p align="center">
   <img src="assets/analysis-layers.svg" alt="Dua mesin analisis: E1 indikasi AI (Winston bila menjawab, selain itu heuristik lokal; Groq tidak memberi skor AI) dan E2 level Bloom" width="100%">
 </p>
 
-**Skor indikasi AI (0-100)** disusun dari dua lapis, diurutkan menurut salah tuduh terendah pada uji E1 ([laporan](ai_experiment/results/laporan_uji.md)). Layanan luar yang gagal dilewati; pengumpulan tidak pernah terblokir. Rumus lengkap dengan rujukan baris kode: [backend/apps/analysis/README.md](backend/apps/analysis/README.md).
+Skor 0 sampai 100 berasal dari salah satu dari dua sumber, diurutkan menurut salah tuduh terendah pada [uji E1](ai_experiment/results/laporan_uji.md):
 
-1. **Winston AI**, detektor eksternal. Salah tuduh 2 dari 18 tulisan manusia (sampel kecil). Ia memberi skor "manusia", jadi ThinkPath membaliknya tepat satu kali.
-2. **Heuristik lokal**, lima sinyal teks yang dihitung di server sendiri. Menjadi skor bila Winston tidak menjawab (F1 0,74, salah tuduh 11 dari 45); bila Winston menjawab, tetap tampil sebagai **pembanding** berbobot 0.
+1. Winston AI, detektor eksternal. Salah tuduh 2 dari 18 tulisan manusia (sampel kecil). Ia memberi skor "manusia", jadi ThinkPath membaliknya satu kali.
+2. Heuristik lokal, lima sinyal teks yang dihitung di server sendiri. Dipakai bila Winston tidak menjawab (F1 0,74, salah tuduh 11 dari 45). Bila Winston menjawab, hasil heuristik tetap tampil sebagai pembanding berbobot 0.
 
-Groq **tidak** memberi skor AI: pada uji yang sama ia hampir setara tebakan (AUC 0,60, salah tuduh 60%). Tokennya dipakai untuk level Bloom dan Cek Paham.
-
-Skor lalu dibagi tiga pita, dengan ambang per sumber skor:
+Layanan luar yang gagal dilewati, jadi pengumpulan tidak pernah terblokir. Groq tidak memberi skor AI karena pada uji yang sama hasilnya hampir setara tebakan (AUC 0,60, salah tuduh 60%).
 
 | Sumber skor | Rendah | Sedang | Tinggi |
 |---|---|---|---|
 | Heuristik | di bawah 42 | 42 sampai 69 | 70 ke atas |
 | Winston | di bawah 35 | 35 sampai 69 | 70 ke atas |
 
-Hanya dosen yang melihatnya. Pola pengerjaan **berbobot 0** di skor ini dan dilaporkan terpisah.
+Hanya dosen yang melihat skor ini. Pola pengerjaan berbobot 0 dan dilaporkan terpisah.
 
+<details>
+<summary><b>Lima sinyal heuristik dan bobotnya</b></summary>
+<br>
 <p align="center">
   <img src="assets/signals.svg" alt="Bobot lima sinyal teks pada heuristik lokal" width="100%">
 </p>
 
-<details>
-<summary><b>Apa arti lima sinyal itu?</b></summary>
-
 | Sinyal | Yang diukur |
 |---|---|
-| Keseragaman kalimat | Teks AI cenderung punya panjang kalimat yang mirip-mirip. Tulisan manusia lebih bervariasi. |
-| Frasa formulaik | Jumlah jenis klise khas model bahasa ("perlu dicatat", "memainkan peran penting", "tidak dapat dipungkiri"). Frasa akademik yang wajar seperti "dengan demikian" sengaja tidak dihitung. |
-| Keragaman kosakata | Rasio kata unik. Dinetralkan di bawah 120 kata karena teks pendek selalu tampak beragam. |
-| Tanpa suara personal | Tidak ada sudut pandang pribadi atau contoh konkret. |
-| Kepastian datar | Semua kalimat yakin, tanpa keraguan atau kualifikasi yang wajar. |
+| Keseragaman kalimat | Teks AI cenderung punya panjang kalimat yang mirip. Tulisan manusia lebih bervariasi |
+| Frasa formulaik | Jumlah jenis klise khas model bahasa, misalnya "perlu dicatat" atau "memainkan peran penting". Frasa akademik wajar seperti "dengan demikian" tidak dihitung |
+| Keragaman kosakata | Rasio kata unik. Dinetralkan di bawah 120 kata karena teks pendek selalu tampak beragam |
+| Tanpa suara personal | Tidak ada sudut pandang pribadi atau contoh konkret |
+| Kepastian datar | Semua kalimat yakin, tanpa keraguan yang wajar |
 
-Skor = Σ (nilai sinyal 0-1 × bobot) × 100. Bobot 0,40 / 0,25 / 0,25 / 0,05 / 0,05 **dicari dari data** (grid search di data latih, diuji di data uji); ambang sedang **42**.
+Skor = Σ (nilai sinyal 0-1 × bobot) × 100. Bobot 0,40 / 0,25 / 0,25 / 0,05 / 0,05 dicari dari data (grid search di data latih, diuji di data uji). Rumus lengkap dengan rujukan baris kode ada di [backend/apps/analysis/README.md](backend/apps/analysis/README.md).
 
 </details>
 
-### 3. Level berpikir: Bloom L1 sampai L6
+### Level berpikir (Bloom L1 sampai L6)
 
-Taksonomi Bloom membagi penalaran jadi enam tingkat. Dosen memilih **target level** tiap tugas. ThinkPath menaksir **level yang benar-benar muncul** di jawaban, lengkap dengan tingkat keyakinan dan kutipan bukti. Estimator: Groq, dengan heuristik lokal sebagai cadangan.
+Dosen memilih target level tiap tugas. ThinkPath menaksir level yang muncul di jawaban, lengkap dengan tingkat keyakinan dan kutipan bukti. Penaksirnya Groq, dengan heuristik lokal sebagai cadangan.
 
 <p align="center">
   <img src="assets/bloom.svg" alt="Tangga level Bloom L1 sampai L6" width="100%">
 </p>
 
-| Level | Nama | Jawaban yang menunjukkannya | Contoh kata kerja |
-|---|---|---|---|
-| **L1** | Mengingat | Menyebut fakta | menyebutkan, mendefinisikan, mendaftar |
-| **L2** | Memahami | Menjelaskan dengan kata sendiri | menjelaskan, merangkum, memberi contoh |
-| **L3** | Menerapkan | Memakai konsep pada kasus | menerapkan, menghitung, mengerjakan |
-| **L4** | Menganalisis | Menguraikan dan membandingkan | menganalisis, membedakan, mengaitkan sebab-akibat |
-| **L5** | Mengevaluasi | Menilai dengan alasan | mengevaluasi, mengkritik, membela pilihan |
-| **L6** | Mencipta | Menghasilkan sesuatu yang baru | merancang, menyusun, mengusulkan |
+Di sisi dosen, peta kelas memisahkan "perlu bantuan" (level di bawah target) dari "perlu ditanya" (indikasi AI tinggi). Di sisi mahasiswa ada grafik perkembangan level penalaran lintas tugas.
 
-Hasilnya dipakai dua cara. Di sisi dosen: peta kelas yang memisahkan **"perlu bantuan"** (level di bawah target) dari **"perlu ditanya"** (indikasi AI tinggi). Di sisi mahasiswa: grafik perkembangan level penalaran lintas tugas.
+### Bukti pendukung
 
-### 4. Bukti pendukung
-
-Tiga bukti tambahan membantu dosen menimbang. **Ketiganya tidak menambah skor AI.**
+Ketiga bukti ini tidak menambah skor AI.
 
 | Bukti | Isi |
 |---|---|
-| **Pola pengerjaan** | Kurva pertumbuhan kata, durasi, revisi. Dilaporkan terpisah dari skor. |
-| **Penanda gaya teks** | Sisa salinan dari obrolan: simbol poin `•`, sintaks markdown, kalimat penutup seperti "beri tahu saya", emoji, karakter tak terlihat. Disorot langsung di teks, bersama ritme panjang kalimat. |
-| **Kemiripan antar jawaban** | Potongan 5 kata berurutan yang sama persis dengan jawaban lain di tugas yang sama. Persentase terlihat, dan dosen bisa membuka dua jawaban **berdampingan**. |
+| Pola pengerjaan | Kurva pertumbuhan kata, durasi, revisi |
+| Penanda gaya teks | Sisa salinan dari obrolan: simbol poin, sintaks markdown, kalimat penutup seperti "beri tahu saya", emoji, karakter tak terlihat. Disorot langsung di teks |
+| Kemiripan antar jawaban | Potongan 5 kata berurutan yang sama persis di tugas yang sama. Dua jawaban bisa dibuka berdampingan |
 
-Jawaban dari dokumen juga bisa diperiksa: dokumen asli dibuka dosen, teks hasil bacanya (OCR) digabung dengan tulisan mahasiswa di kotak jawaban, lalu dianalisis bersama.
+Untuk jawaban dari dokumen, dosen bisa membuka berkas aslinya. Teks hasil bacanya (OCR) dianalisis bersama tulisan mahasiswa di kotak jawaban.
 
-### 5. Cek Paham: tes lisan singkat
+### Cek Paham
 
-Skor hanya dugaan; **Cek Paham** memberi mahasiswa kesempatan menjelaskan jawabannya sendiri.
+Skor hanya dugaan. Cek Paham memberi mahasiswa kesempatan menjelaskan jawabannya sendiri.
 
 <p align="center">
   <img src="assets/cekpaham.svg" alt="Alur Cek Paham: dosen minta, mahasiswa jawab dengan suara, server membuat transkrip, penilai memberi level, dosen menerima saran skor" width="100%">
 </p>
 
-- Dosen mengajukan **satu soal** yang merujuk bagian tertentu dari jawaban tertulis, plus jendela waktu.
-- Mahasiswa menjawab **hanya dengan suara**. Rekaman utuh ditranskrip server (Whisper lewat Groq). Caption langsung hanya pembanding.
-- Penilai (model bahasa) memberi **level 0 sampai 3** pada empat dimensi. **Skor dihitung oleh kode**, bukan ditulis model.
-- Mahasiswa bisa **melaporkan kendala** (transkrip salah, mikrofon bermasalah). Dosen dapat mengizinkan mengulang.
-- Audio dihapus otomatis setelah **30 hari**. Transkrip dan hasil tetap tersimpan.
+- Dosen mengajukan satu soal yang merujuk bagian tertentu dari jawaban tertulis, dengan jendela waktu.
+- Mahasiswa menjawab hanya dengan suara. Server mentranskrip rekaman utuh (Whisper lewat Groq).
+- Model bahasa memberi level 0 sampai 3 pada empat dimensi. Skornya dihitung oleh kode.
+- Mahasiswa bisa melaporkan kendala, dan dosen bisa mengizinkan mengulang.
+- Audio dihapus otomatis setelah 30 hari. Transkrip dan hasil tetap tersimpan.
 
-> **Penting.** Skor Cek Paham adalah **saran, belum dikalibrasi**. Ia tidak mengisi nilai dan tidak mengubah skor AI. Sengaja dipisah supaya skor yang keliru tidak bisa membenarkan dirinya sendiri.
+> Skor Cek Paham adalah saran yang belum dikalibrasi. Ia tidak mengisi nilai dan tidak mengubah skor AI.
 
-### 6. Fitur lain
+### Fitur lain
 
 | Untuk dosen | Untuk mahasiswa |
 |---|---|
 | Kelas dengan kode gabung | Beranda: tugas, tenggat, nilai terbaru |
-| Tugas dengan instruksi kaya (gambar, tautan) dan target level Bloom | Editor kaya: tabel, rumus, kode, tautan, gambar kecil |
-| Antrean **Periksa** per tugas, saring dan cari | Unggah dokumen (PDF, Word, foto) lalu dibaca otomatis |
-| **Saran satu klik** dari bukti yang ada | Simpan otomatis dan boleh revisi sebelum tenggat |
-| **Analitik** per kelas dan lintas kelas | **Jadwal** bentuk kalender, **Gradebook**, to-do pribadi |
+| Instruksi tugas dengan gambar dan tautan | Editor: tabel, rumus, kode, tautan, gambar kecil |
+| Antrean periksa per tugas, bisa disaring dan dicari | Unggah PDF, Word, atau foto |
+| Analitik per kelas dan lintas kelas | Kalender jadwal, gradebook, to-do pribadi |
+| Profil kognitif tiap mahasiswa | Perkembangan level penalaran sendiri |
 | Materi per topik, forum kelas, notifikasi | Materi, forum kelas, notifikasi |
-| Profil kognitif tiap mahasiswa | Melihat perkembangan level penalaran sendiri |
 
-**Privasi dibuat serius.** Persetujuan satu centang saat daftar, sesuai UU No. 27 Tahun 2022 (UU PDP), dengan bukti persetujuan per versi dan hak menarik persetujuan kapan saja. Layanan luar negeri (Groq, Winston) hanya menerima teks tanpa nama atau email. Mahasiswa bisa menghapus akun beserta datanya sendiri. Detail: [Kebijakan Privasi](https://thinkpath.vercel.app/kebijakan-privasi) dan [diagram/07-privasi-dan-persetujuan.md](./diagram/07-privasi-dan-persetujuan.md).
+### Privasi
 
-### Seberapa akurat?
+Persetujuan satu centang saat daftar mengikuti UU No. 27 Tahun 2022 (UU PDP): bukti persetujuan disimpan per versi dan bisa ditarik kapan saja. Groq dan Winston hanya menerima teks tanpa nama atau email. Mahasiswa bisa menghapus akun beserta datanya. Rinciannya di [Kebijakan Privasi](https://thinkpath.vercel.app/kebijakan-privasi) dan [diagram/07](diagram/07-privasi-dan-persetujuan.md).
 
-| Aspek | Status |
+## Seberapa akurat
+
+| Aspek | Hasil uji |
 |---|---|
-| Bobot sinyal teks dan ambang sedang 42 | **Terukur.** ROC-AUC uji 0,884 naik ke 0,912 pada gold set 999 sampel. FPR di bawah 5%. |
-| Urutan lapis skor AI (uji E1, 70 teks Indonesia) | **Terukur, sampel kecil.** Winston salah tuduh 11% (18 teks manusia), heuristik 24% (45), Groq 60%, jadi Groq dicabut dari skor AI. Ambang tinggi 70 belum terukur. |
-| Level Bloom | **Terukur kasar.** Groq tepat 31% dan meleset maksimal satu level 74% pada 58 jawaban terkontrol, tepat 57% pada 240 soal berlabel (Yahya dkk.). Belum divalidasi pada jawaban mahasiswa berlabel dosen. |
-| Cek Paham | Transkripsi terukur: WER 7,1% pada 687 rekaman FLEURS (whisper-large-v3-turbo). Rubrik dan ambang penilai **belum dikalibrasi**, UI selalu memberi label itu. |
-| Uji otomatis | 560 tes backend dan 96 tes ai_experiment, semuanya lolos. |
+| Bobot sinyal teks, ambang sedang 42 | Terukur. ROC-AUC data uji naik dari 0,884 ke 0,912 pada gold set 999 sampel. FPR di bawah 5% |
+| Urutan sumber skor AI (E1, 70 teks Indonesia) | Terukur, sampel kecil. Salah tuduh: Winston 11% (18 teks manusia), heuristik 24% (45), Groq 60%. Ambang tinggi 70 belum terukur |
+| Level Bloom | Terukur kasar. Groq tepat 31% dan meleset paling banyak satu level 74% pada 58 jawaban terkontrol, tepat 57% pada 240 soal berlabel (Yahya dkk.). Belum divalidasi pada jawaban mahasiswa berlabel dosen |
+| Cek Paham | WER transkripsi 7,1% pada 687 rekaman FLEURS (whisper-large-v3-turbo). Rubrik dan ambang penilai belum dikalibrasi |
+| Uji otomatis | 562 tes backend dan 96 tes eksperimen lolos |
 
-> Gold set berisi **abstrak akademik**, bukan esai mahasiswa. Angka sah untuk membandingkan sinyal, tapi **bukan klaim akurasi pada jawaban tugas**. Seluruh eksperimen ada di [`ai_experiment/notebooks`](./ai_experiment/notebooks), disajikan bertahap dari gold set sampai evaluasi.
-
----
+Gold set berisi abstrak akademik, bukan esai mahasiswa. Angkanya sah untuk membandingkan sinyal, tetapi bukan klaim akurasi pada jawaban tugas. Notebook lengkapnya ada di [ai_experiment/notebooks](ai_experiment/notebooks).
 
 ## Tech Stack dan Arsitektur
 
