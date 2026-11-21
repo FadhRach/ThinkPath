@@ -218,29 +218,25 @@ Persetujuan satu centang saat daftar mengikuti UU No. 27 Tahun 2022 (UU PDP): bu
 
 Gold set berisi abstrak akademik, bukan esai mahasiswa. Angkanya sah untuk membandingkan sinyal, tetapi bukan klaim akurasi pada jawaban tugas. Notebook lengkapnya ada di [ai_experiment/notebooks](ai_experiment/notebooks).
 
-## Tech Stack dan Arsitektur
+## Arsitektur
 
 <p align="center">
   <img src="assets/architecture.svg" alt="Arsitektur: browser, Next.js di Vercel, Caddy, Django, PostgreSQL di VPS Jakarta, serta Winston dan Groq" width="100%">
 </p>
 
-| Layer | Teknologi | Tempat |
+| Lapisan | Teknologi | Tempat |
 |---|---|---|
 | Frontend | Next.js 15 (App Router), React 19, TypeScript, Tailwind 3, shadcn/ui, Recharts, TipTap | Vercel |
-| Backend | Django 5.2 LTS, Django REST Framework, JWT, gunicorn | VPS IDCloudHost, Jakarta |
-| Database | PostgreSQL 17 (antrean job analisis juga di sini, tanpa Redis) | Container yang sama |
+| Backend | Django 5.2 LTS, Django REST Framework, JWT, gunicorn | VPS di Jakarta |
+| Database | PostgreSQL 17, sekaligus antrean job analisis (tanpa Redis) | VPS yang sama |
 | Server | Docker Compose, Caddy (HTTPS otomatis) | VPS yang sama |
-| Analisis | Winston AI, Groq `openai/gpt-oss-120b`, heuristik lokal, Whisper (suara) | API luar dan server sendiri |
-| Dokumen | PyMuPDF, pembaca DOCX, OCR gambar lewat model visual Groq | Server sendiri |
+| Analisis | Winston AI, Groq `openai/gpt-oss-120b`, heuristik lokal, Whisper | API luar dan server sendiri |
+| Dokumen | PyMuPDF, pembaca DOCX, OCR lewat model visual Groq | Server sendiri dan Groq |
 
-**Prinsip arsitektur:**
-
-- Frontend **tidak pernah menyentuh database**. Semua lewat API Django.
-- Token login disimpan di cookie **HttpOnly**, dan browser bicara lewat proxy `/bff`.
-- Analisis berjalan di **worker terpisah**. Mengumpulkan jawaban selalu cepat, dan layar mahasiswa menunggu hasil lewat polling.
-- Skor AI **tidak pernah dikirim** ke layar mahasiswa.
-
----
+- Frontend tidak pernah menyentuh database. Semua lewat API Django.
+- Token login disimpan di cookie HttpOnly, dan browser bicara lewat proxy `/bff`.
+- Analisis berjalan di worker terpisah, jadi mengumpulkan jawaban tidak menunggu API luar.
+- Skor AI tidak pernah dikirim ke layar mahasiswa.
 
 ## Struktur Project
 
