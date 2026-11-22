@@ -238,44 +238,40 @@ Gold set berisi abstrak akademik, bukan esai mahasiswa. Angkanya sah untuk memba
 - Analisis berjalan di worker terpisah, jadi mengumpulkan jawaban tidak menunggu API luar.
 - Skor AI tidak pernah dikirim ke layar mahasiswa.
 
-## Struktur Project
+## Struktur project
 
 ```
-thinkpath/
-├── frontend/          Next.js 15: antarmuka dosen dan mahasiswa
-│   ├── app/             Rute tipis (dashboard/ untuk dosen, student/ untuk mahasiswa)
-│   ├── components/      ui/ shared/ layout/ charts/ (tanpa urusan domain)
-│   ├── features/        Satu folder per domain: submissions, assignments, cekpaham, bloom, ...
+ThinkPath/
+├── frontend/          Antarmuka dosen dan mahasiswa (Next.js)
+│   ├── app/             Rute: dashboard/ untuk dosen, student/ untuk mahasiswa
+│   ├── components/      Komponen tanpa urusan domain: ui, shared, layout, charts
+│   ├── features/        Satu folder per domain
 │   └── lib/ hooks/      Klien API, tipe, hook bersama
-├── backend/           Django 5 + DRF, satu-satunya API untuk semua data
+├── backend/           API tunggal (Django + DRF)
 │   └── apps/
 │       ├── accounts/      Akun, JWT, persetujuan privasi
 │       ├── academics/     Kelas, tugas, jawaban, dokumen, saran
-│       ├── analysis/      Mesin E1 (indikasi AI) dan E2 (Bloom), pipeline
-│       ├── cekpaham/      Tes lisan: transkrip, penilai, rubrik
+│       ├── analysis/      Indikasi AI, level Bloom, pipeline
+│       ├── cekpaham/      Tes lisan
 │       └── forum/ todos/ notifications/
-├── ai_experiment/     Validasi dan kalibrasi, disajikan sebagai notebook bertahap
-├── diagram/           Diagram arsitektur, alur peran, design system, ERD (Mermaid)
-└── assets/            Gambar dan SVG untuk README ini
+├── ai_experiment/     Notebook validasi dan kalibrasi
+├── diagram/           Diagram Mermaid: arsitektur, alur, ERD, design system
+└── assets/            Gambar untuk README
 ```
 
-Dokumentasi per bagian: [backend/README.md](./backend/README.md) (endpoint, env, deploy), [frontend/README.md](./frontend/README.md) (rute, aturan impor, design system), [ai_experiment/README.md](./ai_experiment/README.md) (eksperimen).
+## Menjalankan di lokal
 
----
+Butuh Python 3.12+, Node.js 20+, dan PostgreSQL 15+ yang menyala.
 
-## Menjalankan di Lokal
-
-Jalan di **macOS, Linux, dan Windows**. Butuh tiga hal terpasang: **Python 3.12+**, **Node.js 20+**, dan **PostgreSQL 15+** yang menyala.
-
-**0. Siapkan database (sekali saja)**
+Buat database sekali saja:
 
 | Sistem | Perintah |
 |---|---|
 | macOS | `brew install postgresql@18 && brew services start postgresql@18 && createdb thinkpath` |
-| Linux (Debian/Ubuntu) | `sudo apt install postgresql && sudo -u postgres createdb thinkpath` |
+| Linux (Debian/Ubuntu) | `sudo apt install postgresql && sudo -u postgres createuser -s $USER && createdb thinkpath` |
 | Windows | Pasang [PostgreSQL](https://www.postgresql.org/download/windows/), lalu buat database `thinkpath` lewat pgAdmin |
 
-**1. Backend** (terminal 1, jalan di http://127.0.0.1:7860)
+Terminal 1, backend di `http://127.0.0.1:7860`:
 
 ```bash
 cd backend
@@ -288,9 +284,7 @@ python manage.py seed_demo_data   # akun dan data demo
 python manage.py runserver 127.0.0.1:7860
 ```
 
-Windows atau password Postgres berbeda: isi `POSTGRES_USER` dan `POSTGRES_PASSWORD` di `backend/.env`. Kunci `GROQ_API_KEY` dan `WINSTON_API_KEY` boleh kosong. Analisis otomatis memakai heuristik lokal.
-
-**2. Frontend** (terminal 2, jalan di http://localhost:3000)
+Terminal 2, frontend di `http://localhost:3000`:
 
 ```bash
 cd frontend
@@ -299,19 +293,15 @@ npm install
 npm run dev
 ```
 
-Buka http://localhost:3000 lalu masuk dengan akun demo (`dosen@thinkpath.local`, password `thinkpath123`).
+Masuk dengan `dosen@thinkpath.local`, password `thinkpath123`. `GROQ_API_KEY` dan `WINSTON_API_KEY` boleh kosong; analisis lalu memakai heuristik lokal. Di Windows, atau bila password Postgres berbeda, isi `POSTGRES_USER` dan `POSTGRES_PASSWORD` di `backend/.env`.
 
-**Tes dan eksperimen**
+Tes:
 
 ```bash
-cd backend && python manage.py test        # tes backend (SQLite in-memory, aman)
+cd backend && python manage.py test        # SQLite in-memory
 cd frontend && npx tsc --noEmit && npm run lint
-cd ai_experiment && pip install -r requirements.txt && jupyter lab notebooks
+cd ai_experiment && pip install -r requirements.txt && python -m unittest discover -s tests
 ```
-
-Backend juga bisa dijalankan dengan Docker, dan panduan deploy VPS ada di [backend/README.md](./backend/README.md).
-
----
 
 ## Tim
 
