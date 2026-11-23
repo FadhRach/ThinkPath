@@ -1,4 +1,6 @@
-# ThinkPath — Backend
+# ThinkPath: Backend
+
+[Kembali ke README utama](../README.md)
 
 Django 5.2 LTS + DRF. **Satu-satunya API** untuk seluruh data; frontend (Next.js di Vercel) tidak pernah menyentuh database.
 Rumus skor AI dan Bloom: [apps/analysis/README.md](apps/analysis/README.md). ERD: [diagram/08](../diagram/08-erd-basis-data.md).
@@ -8,7 +10,7 @@ Rumus skor AI dan Bloom: [apps/analysis/README.md](apps/analysis/README.md). ERD
 | Server | `manage.py runserver` | gunicorn di belakang Caddy (HTTPS) |
 | Database | PostgreSQL di laptop | PostgreSQL 17 di container `db` |
 | Templat `.env` | `.env.example` | `.env.production.example` |
-| URL API | `http://127.0.0.1:7860` | `https://api.thinkpath.id` |
+| URL API | `http://127.0.0.1:7860` | `https://thinkpath.fadh.tech` |
 
 Produksi = empat container di satu VPS (IDCloudHost, Jakarta):
 
