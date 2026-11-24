@@ -1,4 +1,4 @@
-# ThinkPath — Frontend
+# ThinkPath: Frontend
 
 Next.js 15 (App Router) + React 19 + TypeScript strict + Tailwind CSS + shadcn/ui. Seluruh data lewat API Django; frontend tidak pernah mengakses database. Panduan proyek: [README utama](../README.md).
 
@@ -128,7 +128,7 @@ Satu komponen satu berkas, **named export** (default hanya bila diwajibkan Next.
 | Hal | Pilihan | Alasan |
 |---|---|---|
 | Data fetching | Server Components + `cache: "no-store"` | Data penilaian harus segar; kecepatan ditangani `loading.tsx` + `staleTimes` |
-| Styling | Tailwind CSS **v3.4** | **Jangan** upgrade ke v4 — preset shadcn yang dipakai belum kompatibel |
+| Styling | Tailwind CSS **v3.4** | **Jangan** upgrade ke v4: preset shadcn yang dipakai belum kompatibel |
 | Komponen | shadcn/ui jalur `shadcn@2` | Tambah komponen: `npx shadcn@2 add <nama>`, **bukan** `@latest` |
 | Ikon | `lucide-react` **0.468.x** | Dipin; 1.x menargetkan React 19 dan merusak build |
 | Chart | Recharts, dimuat malas | Menyeret seluruh keluarga d3, jadi halaman tanpa grafik tidak ikut membayarnya |
