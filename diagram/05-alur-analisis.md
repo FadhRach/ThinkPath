@@ -3,7 +3,7 @@
 Berkas ini membedah apa yang terjadi antara mahasiswa menekan Kumpulkan dan
 dosen melihat angka.
 
-Sesuai kode di `main`: detektor eksternal menimpa skor Groq, bobot dan ambang
+Sesuai kode di `main`: detektor eksternal menimpa skor heuristik, bobot dan ambang
 E1 hasil ukur, dan pola pengerjaan berbobot 0 di skor AI (dilaporkan terpisah
 sebagai `process_band`). Analisis dikerjakan worker (`run_analysis_worker`,
 antrean `analysis_jobs`), bukan di dalam request submit.
@@ -65,16 +65,11 @@ bisa membawa skor detektor ke sana.
 
 ---
 
-## 5.2 Rantai tiga lapis skor AI
+## 5.2 Rantai skor AI
 
 ```mermaid
 flowchart TB
-    T["Satu teks jawaban"] --> BASE["<b>Jalur dasar dijalankan lebih dulu,<br/>tanpa syarat</b>"]
-    BASE --> G{"GROQ_API_KEY terisi<br/>dan tanpa pola injeksi?"}
-    G -->|"ya, tenggat 12 dtk"| GROQ["Groq gpt-oss-120b<br/>skor AI + level Bloom<br/>band 42/70 pinjaman heuristik"]
-    G -->|"tidak, atau gagal"| HEU["Heuristik ai_score.py + bloom.py<br/>band 42/70"]
-
-    GROQ --> CACHE
+    T["Satu teks jawaban"] --> HEU["<b>Heuristik dihitung lebih dulu,<br/>tanpa syarat</b><br/>ai_score.py · band 42/70"]
     HEU --> CACHE{"detector_cache<br/>teks ini pernah dibayar?"}
     CACHE -->|"ada di tabel"| HIT["Pakai skor tersimpan, nol biaya"]
     CACHE -->|"belum"| CALL["Winston AI v4.18<br/>language id · tenggat 8 dtk"]

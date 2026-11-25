@@ -9,7 +9,7 @@ tanpa perkakas tambahan.
 | [02 · Interaksi dengan Dosen](./02-alur-dosen.md) | Perjalanan dosen, peta kelas empat kuadran, alur meninjau submission, Cek Paham |
 | [03 · Interaksi dengan Mahasiswa](./03-alur-mahasiswa.md) | Perjalanan mahasiswa, batas yang ditampilkan, perekaman jejak, daur hidup submission |
 | [04 · Interaksi Gabungan](./04-interaksi-gabungan.md) | Siklus penuh satu tugas, pembagian wewenang, tindak lanjut per kuadran, model data |
-| [05 · Alur Analisis](./05-alur-analisis.md) | Pipeline, rantai tiga lapis skor AI, E1, sinyal proses, E2, E4, dan cara validasi diukur |
+| [05 · Alur Analisis](./05-alur-analisis.md) | Pipeline, rantai skor AI, E1, sinyal proses, E2, E4, dan cara validasi diukur |
 | [06 · Design System](./06-design-system.md) | Token warna, tipografi, hierarki komponen, pola visualisasi data, pola Materi dan Jadwal |
 | [07 · Privasi dan Persetujuan](./07-privasi-dan-persetujuan.md) | Alur persetujuan, penegakan di server, pemetaan pasal UU PDP ke kode, penilaian dampak awal, lokasi server |
 | [08 · ERD dan Kamus Data](./08-erd-basis-data.md) | Relasi seluruh tabel, constraint dan index, normalisasi beserta denormalisasi yang disengaja, siklus hidup submission |
