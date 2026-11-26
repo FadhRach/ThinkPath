@@ -27,6 +27,16 @@ adalah alurnya: tiap notebook menjawab satu pertanyaan, dan hasilnya menjadi mas
 Tahap yang butuh data, kunci API, atau label manusia melewati dirinya sendiri dengan pesan jelas bila
 prasyaratnya belum ada; `00` menampilkan statusnya.
 
+## Hasil utama
+
+| Uji | Angka | Rincian |
+|---|---|---|
+| E1, salah tuduh pada teks manusia | Winston 11%, heuristik 24%, Groq 60% | [laporan_uji.md](./results/laporan_uji.md) |
+| E2, level Bloom oleh Groq | tepat 31%, meleset paling banyak satu level 74% (58 jawaban) | [e2_bloom](./results/e2_bloom/ringkasan.md) |
+| Transkripsi Cek Paham | WER 7,1% pada 687 rekaman FLEURS | [asr_fleurs](./results/asr_fleurs/ringkasan.md) |
+
+Sampelnya kecil dan bukan esai mahasiswa. Baca batasannya di tiap laporan.
+
 ## Memulai
 
 ```bash
