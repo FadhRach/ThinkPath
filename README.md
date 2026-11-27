@@ -303,33 +303,24 @@ cd frontend && npx tsc --noEmit && npm run lint
 cd ai_experiment && pip install -r requirements.txt && python -m unittest discover -s tests
 ```
 
+## Dokumentasi
+
+| Dokumen | Isi |
+|---|---|
+| [backend/README.md](backend/README.md) | Endpoint, environment, deploy VPS |
+| [frontend/README.md](frontend/README.md) | Rute, aturan lapisan, keputusan teknis |
+| [backend/apps/analysis/README.md](backend/apps/analysis/README.md) | Rumus skor AI dan Bloom |
+| [ai_experiment/README.md](ai_experiment/README.md) | Eksperimen dan validasi |
+| [diagram/](diagram) | Arsitektur, alur peran, privasi, ERD |
+
 ## Tim
 
-**DataDigger**, Universitas Bina Nusantara.
+DataDigger, Universitas Bina Nusantara.
 
 | Nama | NIM | GitHub |
 |---|---|---|
-| Fadhlan Nur Rachman | 2802491690 | [@FadhRach](https://github.com/FadhRach) |
-| Bambang Aranaya Saputra | 2802388831 | [@Bambang-Saputra](https://github.com/Bambang-Saputra) |
-| Pasya Kemal Halim | 2802486684 | [@Pasya-Kemal](https://github.com/Pasya-Kemal) |
-
----
-
-## Link Terkait
-
-| Tipe | Link |
-|---|---|
-| Aplikasi (live) | https://thinkpath.vercel.app |
-| Kebijakan Privasi | https://thinkpath.vercel.app/kebijakan-privasi |
-| Repository | https://github.com/FadhRach/ThinkPath |
-| Laporan akhir | _segera_ |
-| Makalah | _segera_ |
-| Video profil | _segera_ |
-| Video karya | _segera_ |
-| HKI | _segera_ |
-| Diagram sistem (Mermaid) | [`diagram/`](./diagram) |
-| Eksperimen dan validasi | [`ai_experiment/notebooks`](./ai_experiment/notebooks) |
-
----
+| Fadhlan Nur Rachman | 2802491690 | [FadhRach](https://github.com/FadhRach) |
+| Bambang Aranaya Saputra | 2802388831 | [Bambang-Saputra](https://github.com/Bambang-Saputra) |
+| Pasya Kemal Halim | 2802486684 | [Pasya-Kemal](https://github.com/Pasya-Kemal) |
 
 <p align="center"><sub>ThinkPath · DataDigger · Universitas Bina Nusantara · GEMASTIK XIX 2026</sub></p>
