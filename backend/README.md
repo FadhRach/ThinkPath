@@ -10,7 +10,7 @@ Rumus skor AI dan Bloom: [apps/analysis/README.md](apps/analysis/README.md). ERD
 | Server | `manage.py runserver` | gunicorn di belakang Caddy (HTTPS) |
 | Database | PostgreSQL di laptop | PostgreSQL 17 di container `db` |
 | Templat `.env` | `.env.example` | `.env.production.example` |
-| URL API | `http://127.0.0.1:7860` | `https://thinkpath.fadh.tech` |
+| URL API | `http://127.0.0.1:7860` | `https://thinkpath.fadh.tech` (nonaktif, sewa VPS habis) |
 
 Produksi = empat container di satu VPS (IDCloudHost, Jakarta):
 

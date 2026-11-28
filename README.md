@@ -20,9 +20,7 @@ ThinkPath merekam proses mahasiswa mengerjakan tugas, menaksir level berpikir di
 
 ## Coba aplikasinya
 
-Alamatnya [thinkpath.vercel.app](https://thinkpath.vercel.app).
-
-> Per 9 Desember 2026 server API tidak merespons, jadi login di versi online gagal. Untuk mencoba fiturnya, [jalankan di lokal](#menjalankan-di-lokal).
+> **Demo online sedang nonaktif** karena sewa VPS backend sudah habis. [thinkpath.vercel.app](https://thinkpath.vercel.app) masih terbuka, tetapi login tidak bisa. Ingin mencoba demonya? [Ajukan permintaan lewat issue](https://github.com/FadhRach/ThinkPath/issues/new), atau [jalankan di lokal](#menjalankan-di-lokal).
 
 Semua akun demo memakai password `thinkpath123`.
 
@@ -71,6 +69,8 @@ Data demo berjalan sampai pekan ke-10: tiap kelas punya 12 materi dan 12 tugas. 
 | Makalah | [PDF, 6 halaman](https://drive.google.com/file/d/1c48MFOhrf6pN22-79_1OEFj__bWkyr3L/view?usp=sharing) |
 | Laporan akhir | [PDF, 49 halaman](https://drive.google.com/file/d/1JkaNfHKNboelgA-8W6iPIiSAQPRrqhG1/view?usp=sharing) |
 | Slide presentasi | [PDF, 21 halaman](https://drive.google.com/file/d/1JUvuFITWoZVhamQTHdgi4j3ZtTAAVHim/view?usp=sharing) |
+
+ThinkPath sudah tercatat HKI sebagai Program Komputer.
 
 ## Masalah yang dikerjakan
 
